@@ -1,0 +1,456 @@
+mysql> create table clients 
+    -> (client_id int auto_increment primary key,
+    -> name varchar(50),
+    -> phone varchar(50),
+    -> email varchar(100),
+    -> age int,
+    -> height_cm int,
+    -> weight_cm int,
+    -> goal varchar(50));
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> create table goals
+    -> (goal_id int auto_increment primary key,
+    -> goal_name varchar(100)
+    -> goal_notes varchar(500)
+    -> );
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'goal_notes varchar(500)
+)' at line 4
+mysql> create table goals
+    -> (goal_id int auto_increment primary key,
+    -> goal_name varchar(100),
+    -> goal_notes varchar(500)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> create table nutrition
+    -> (meal_id int auto_increment primary key,
+    -> FOREIGN KEY (client_id) REFERENCES clients(client_id),
+    -> meal_name varchar(100),
+    -> category varchar(100),
+    -> date_time datetime,
+    -> calorie_intake varchar(100),
+    -> carb_grams int,
+    -> fats_grams int,
+    -> protein_gram int
+    -> );
+ERROR 1072 (42000): Key column 'client_id' doesn't exist in table
+mysql> show tables;
++---------------------------+
+| Tables_in_fitness_tracker |
++---------------------------+
+| clients                   |
+| goals                     |
++---------------------------+
+2 rows in set (0.00 sec)
+
+mysql> create table nutrition
+    -> (meal_id int auto_increment primary key,
+    -> client_id int,
+    -> FOREIGN KEY (client_id) REFERENCES clients(client_id),
+    -> meal_name varchar(100),
+    -> category varchar(100),
+    -> date_time datetime,
+    -> calorie_intake varchar(100),
+    -> carb_grams int,
+    -> fats_grams int,
+    -> protein_gram int
+    -> );
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> create table routines
+    -> (routine_id int auto_increment primary key,
+    -> routine_name, varchar(50)
+    -> routine_type varchar(100),
+    -> difficulty_level varchar(50)
+    -> );
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ', varchar(50)
+routine_type varchar(100),
+difficulty_level varchar(50)
+)' at line 3
+mysql> create table routines
+    -> (routine_id int auto_increment primary key,
+    -> routine_name, varchar(50),
+    -> routine_type varchar(100),
+    -> difficulty_level varchar(50)
+    -> );
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ', varchar(50),
+routine_type varchar(100),
+difficulty_level varchar(50)
+)' at line 3
+mysql> create table routines
+    -> (routine_id int auto_increment primary key,
+    -> routine_name varchar(50),
+    -> routine_type varchar(100),
+    -> difficulty_level varchar(50)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> create table exercieses
+    -> (exercises_id int auto_increment primary key,
+    -> exercise_name varchar(50),
+    -> exercise_type varchar(100),
+    -> muscle_group varchar(100)
+    -> );
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> create table activity_log
+    -> (activity_log_id int auto_increment primary key,
+    -> client_id int
+    -> FOREIGN KEY (client_id) REFERENCES clients(client_id),
+    -> routine_id int,
+    -> FOREIGN KEY (routine_id) REFERENCES routines(routine_id),
+    -> exercise_id int,
+    -> FOREIGN KEY (exercises_id) REFERENCES exercieses(exercises_id),
+    -> activity_type varchar(50),
+    -> duration_min int,
+    -> activity_date datetime,
+    -> calories_burned int,
+    -> notes varchar(500)
+    -> );
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'FOREIGN KEY (client_id) REFERENCES clients(client_id),
+routine_id int,
+FOREIGN K' at line 4
+mysql> create table activity_log
+    -> (activity_log_id int auto_increment primary key,
+    -> client_id int,
+    -> FOREIGN KEY (client_id) REFERENCES clients(client_id),
+    -> routine_id int,
+    -> FOREIGN KEY (routine_id) REFERENCES routines(routine_id),
+    -> exercise_id int,
+    -> FOREIGN KEY (exercises_id) REFERENCES exercieses(exercises_id),
+    -> activity_type varchar(50),
+    -> duration_min int,
+    -> activity_date datetime,
+    -> calories_burned int,
+    -> notes varchar(500)
+    -> );
+ERROR 1072 (42000): Key column 'exercises_id' doesn't exist in table
+mysql> create table activity_log
+    -> (activity_log_id int auto_increment primary key,
+    -> client_id int,
+    -> FOREIGN KEY (client_id) REFERENCES clients(client_id),
+    -> routine_id int,
+    -> FOREIGN KEY (routine_id) REFERENCES routines(routine_id),
+    -> exercises_id int,
+    -> FOREIGN KEY (exercises_id) REFERENCES exercieses(exercises_id),
+    -> activity_type varchar(50),
+    -> duration_min int,
+    -> activity_date datetime,
+    -> calories_burned int,
+    -> notes varchar(500)
+    -> );
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> create table Progress
+    -> (progress_id int auto_increment primary key,
+    -> client_id int,
+    -> FOREIGN KEY (client_id) REFERENCES clients(client_id),
+    -> progress_date date,
+    -> weight_pounds decimal(4,2),
+    -> waist_cm int,
+    -> arms_cm int,
+    -> legs_cm int,
+    -> notes varchar(500)
+    -> );
+Query OK, 0 rows affected (0.08 sec)
+
+mysql> show tables;
++---------------------------+
+| Tables_in_fitness_tracker |
++---------------------------+
+| Progress                  |
+| activity_log              |
+| clients                   |
+| exercieses                |
+| goals                     |
+| nutrition                 |
+| routines                  |
++---------------------------+
+7 rows in set (0.00 sec)
+
+mysql> select * from clients;
+Empty set (0.00 sec)
+
+mysql> insert into clients
+    -> values 
+    -> ('Bob Belcher', '952-123-4567', 'bob.belcher@bobburgers.com', '46', '180, '230', 'Weight Loss'),
+    '> ('SpongeBob Squarepants', '612-456-7891', 'spongebob@krustykrab.com', '25' , '140', '100', 'Build Muscle'),
+    '> ('Tina Snow', '763-123-6789', 'tina.snow@theestallion.com', '31', '178', '160', 'Endurance')
+    '> ;
+    '> 
+    '> 
+    '> 
+    '> 
+    '> insert into clients
+    '> values 
+    '> ('Bob Belcher', '952-123-4567', 'bob.belcher@bobburgers.com', '46', '180, '230', 'Weight Loss'),
+    -> ('SpongeBob Squarepants', '612-456-7891', 'spongebob@krustykrab.com', '25' , '140', '100', 'Build Muscle'),
+    -> ('Tina Snow', '763-123-6789', 'tina.snow@theestallion.com', '31', '178', '160', 'Endurance')
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '230', 'Weight Loss'),
+('SpongeBob Squarepants', '612-456-7891', 'spongebob@krust' at line 3
+mysql> notee;
+mysql> insert into clients
+    -> values 
+    -> ('Bob Belcher', '952-123-4567', 'bob.belcher@bobburgers.com', '46', '180, '230', 'Weight Loss'),
+    '> ('SpongeBob Squarepants', '612-456-7891', 'spongebob@krustykrab.com', '25' , '140', '100', 'Build Muscle'),
+    '> ('Tina Snow', '763-123-6789', 'tina.snow@theestallion.com', '31', '178', '160', 'Endurance')
+    '> ;
+    '> ';
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '230', 'Weight Loss'),
+('SpongeBob Squarepants', '612-456-7891', 'spongebob@krust' at line 3
+mysql> insert into clients
+    -> values 
+    -> ('Bob Belcher', '952-123-4567', 'bob.belcher@bobburgers.com', '46', '180', '230', 'Weight Loss'),
+    -> ('SpongeBob Squarepants', '612-456-7891', 'spongebob@krustykrab.com', '25' , '140', '100', 'Build Muscle'),
+    -> ('Tina Snow', '763-123-6789', 'tina.snow@theestallion.com', '31', '178', '160', 'Endurance')
+    -> ;
+ERROR 1136 (21S01): Column count doesn't match value count at row 1
+mysql> insert into clients
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1
+mysql> insert into clients (name, phone, email, age, height_cm, weight_cm, goal)
+    -> values
+    -> ('Bob Belcher', '952-123-4567', 'bob.belcher@bobburgers.com', '46', '180', '230', 'Weight Loss'),
+    -> ('SpongeBob Squarepants', '612-456-7891', 'spongebob@krustykrab.com', '25' , '140', '100', 'Build Muscle'),
+    -> ('Tina Snow', '763-123-6789', 'tina.snow@theestallion.com', '31', '178', '160', 'Endurance')
+    -> ;
+Query OK, 3 rows affected (0.00 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> select * clients;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'clients' at line 1
+mysql> select * from clients;
++-----------+-----------------------+--------------+----------------------------+------+-----------+-----------+--------------+
+| client_id | name                  | phone        | email                      | age  | height_cm | weight_cm | goal         |
++-----------+-----------------------+--------------+----------------------------+------+-----------+-----------+--------------+
+|         1 | Bob Belcher           | 952-123-4567 | bob.belcher@bobburgers.com |   46 |       180 |       230 | Weight Loss  |
+|         2 | SpongeBob Squarepants | 612-456-7891 | spongebob@krustykrab.com   |   25 |       140 |       100 | Build Muscle |
+|         3 | Tina Snow             | 763-123-6789 | tina.snow@theestallion.com |   31 |       178 |       160 | Endurance    |
++-----------+-----------------------+--------------+----------------------------+------+-----------+-----------+--------------+
+3 rows in set (0.00 sec)
+
+mysql> insert into goals (goal_id, goal_name, goal_notes)
+    -> values
+    -> ('Build Muscle', 'Increase muscle tone and strength'),
+    -> ('Weight Loss', 'Decrease body weight, body fat and lean out muscle mass'),
+    -> ('Endurance', 'Build endurance and increase cardiovascular fitness'),
+    -> ('Weight Gain', 'Increase body weight, body fat, muscle mass'),
+    -> ('Maintain Fitness', 'Maintain overall weight, muscle mass, and overall fitness')
+    -> ;
+ERROR 1136 (21S01): Column count doesn't match value count at row 1
+mysql> insert into goals (goal_name, goal_notes)
+    -> values
+    -> ('Build Muscle', 'Increase muscle tone and strength'),
+    -> ('Weight Loss', 'Decrease body weight, body fat and lean out muscle mass'),
+    -> ('Endurance', 'Build endurance and increase cardiovascular fitness'),
+    -> ('Weight Gain', 'Increase body weight, body fat, muscle mass'),
+    -> ('Maintain Fitness', 'Maintain overall weight, muscle mass, and overall fitness')
+    -> ;
+Query OK, 5 rows affected (0.00 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> select * from goals;
++---------+------------------+-----------------------------------------------------------+
+| goal_id | goal_name        | goal_notes                                                |
++---------+------------------+-----------------------------------------------------------+
+|       1 | Build Muscle     | Increase muscle tone and strength                         |
+|       2 | Weight Loss      | Decrease body weight, body fat and lean out muscle mass   |
+|       3 | Endurance        | Build endurance and increase cardiovascular fitness       |
+|       4 | Weight Gain      | Increase body weight, body fat, muscle mass               |
+|       5 | Maintain Fitness | Maintain overall weight, muscle mass, and overall fitness |
++---------+------------------+-----------------------------------------------------------+
+5 rows in set (0.00 sec)
+
+mysql> insert into exercises (exercises_id, exercise_name, exercise_type, muscle_group)
+    -> values
+    -> ('Cleans', 'Weights', 'Full Body'),
+    -> ('Back Squats', 'Weights', 'Legs'),
+    -> ('Push-ups', 'Strength', 'Arms'),
+    -> ('Crunches', 'Strength', 'Abs')
+    -> ;
+ERROR 1146 (42S02): Table 'fitness_tracker.exercises' doesn't exist
+mysql> insert into exercieses (exercises_id, exercise_name, exercise_type, muscle_group)
+    -> values
+    -> ('Cleans', 'Weights', 'Full Body'),
+    -> ('Back Squats', 'Weights', 'Legs'),
+    -> ('Push-ups', 'Strength', 'Arms'),
+    -> ('Crunches', 'Strength', 'Abs')
+    -> ;
+ERROR 1136 (21S01): Column count doesn't match value count at row 1
+mysql> insert into exercieses (exercise_name, exercise_type, muscle_group)
+    -> values
+    -> ('Cleans', 'Weights', 'Full Body'),
+    -> ('Back Squats', 'Weights', 'Legs'),
+    -> ('Push-ups', 'Strength', 'Arms'),
+    -> ('Crunches', 'Strength', 'Abs')
+    -> ;
+Query OK, 4 rows affected (0.00 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> select * from exercieses;
++--------------+---------------+---------------+--------------+
+| exercises_id | exercise_name | exercise_type | muscle_group |
++--------------+---------------+---------------+--------------+
+|            1 | Cleans        | Weights       | Full Body    |
+|            2 | Back Squats   | Weights       | Legs         |
+|            3 | Push-ups      | Strength      | Arms         |
+|            4 | Crunches      | Strength      | Abs          |
++--------------+---------------+---------------+--------------+
+4 rows in set (0.00 sec)
+
+mysql> insert into routines (routine_name, routine_type, difficulty_level)
+    -> values
+    -> ('Beast Mode', 'Strength and Conditioning', 'Advanced'),
+    -> ('GetFitwMell', 'Weightlifting', 'Intermediate'),
+    -> ('Stretch it Out', 'Stretching', 'Beginner'),
+    -> ('6x200 Sprints', 'Running', 'Intermediate')
+    -> ;
+Query OK, 4 rows affected (0.01 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> select * from routines;
++------------+----------------+---------------------------+------------------+
+| routine_id | routine_name   | routine_type              | difficulty_level |
++------------+----------------+---------------------------+------------------+
+|          1 | Beast Mode     | Strength and Conditioning | Advanced         |
+|          2 | GetFitwMell    | Weightlifting             | Intermediate     |
+|          3 | Stretch it Out | Stretching                | Beginner         |
+|          4 | 6x200 Sprints  | Running                   | Intermediate     |
++------------+----------------+---------------------------+------------------+
+4 rows in set (0.00 sec)
+
+mysql> insert into nutrition (client_id, meal_name, category, date_time, calorie_intake, carb_grams, fats_grams, protein_gram)
+    -> values
+    -> (3, 'grilled chicken strips', 'Lunch', 11/3/26, 400, 0, 7, 40),
+    -> (3, 'hot cheetos, Snack', 11/3/26, 250, 30, 15, 4),
+    -> (2, 'krabby patty', 'Dinner', 11/10/26, 800, 50, 40, 35),
+    -> (1, 'Eggs, sausage and toast', 'Breakfast', 11/30/26, 600, 40, 40, 30)
+    -> ;
+ERROR 1136 (21S01): Column count doesn't match value count at row 2
+mysql> insert into nutrition (client_id, meal_name, category, date_time, calorie_intake, carb_grams, fats_grams, protein_gram)
+    -> values
+    -> (3, 'grilled chicken strips', 'Lunch', 11/3/26, 400, 0, 7, 40),
+    -> (3, 'hot cheetos', 'Snack', 11/3/26, 250, 30, 15, 4),
+    -> (2, 'krabby patty', 'Dinner', 11/10/26, 800, 50, 40, 35),
+    -> (1, 'Eggs, sausage and toast', 'Breakfast', 11/30/26, 600, 40, 40, 30)
+    -> ;
+ERROR 1292 (22007): Incorrect datetime value: '0.141025641000000000' for column 'date_time' at row 1
+mysql> insert into nutrition (client_id, meal_name, category, date_time, calorie_intake, carb_grams, fats_grams, protein_gram)
+    -> values
+    -> (3, 'grilled chicken strips', 'Lunch', '2026-11-3', 400, 0, 7, 40),
+    -> (3, 'hot cheetos', 'Snack', '2026-11-3', 250, 30, 15, 4),
+    -> (2, 'krabby patty', 'Dinner', '2026-11-10', 800, 50, 40, 35),
+    -> (1, 'Eggs, sausage and toast', 'Breakfast', '2026-11-29', 600, 40, 40, 30)
+    -> ;
+Query OK, 4 rows affected (0.01 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> select * from nutrition;
++---------+-----------+-------------------------+-----------+---------------------+----------------+------------+------------+--------------+
+| meal_id | client_id | meal_name               | category  | date_time           | calorie_intake | carb_grams | fats_grams | protein_gram |
++---------+-----------+-------------------------+-----------+---------------------+----------------+------------+------------+--------------+
+|       1 |         3 | grilled chicken strips  | Lunch     | 2026-11-03 00:00:00 | 400            |          0 |          7 |           40 |
+|       2 |         3 | hot cheetos             | Snack     | 2026-11-03 00:00:00 | 250            |         30 |         15 |            4 |
+|       3 |         2 | krabby patty            | Dinner    | 2026-11-10 00:00:00 | 800            |         50 |         40 |           35 |
+|       4 |         1 | Eggs, sausage and toast | Breakfast | 2026-11-29 00:00:00 | 600            |         40 |         40 |           30 |
++---------+-----------+-------------------------+-----------+---------------------+----------------+------------+------------+--------------+
+4 rows in set (0.00 sec)
+
+mysql> insert into activity_log (client_id, routine_id, exercises_id, activity_type, duration_min, activity_date, calories_burned, notes)
+    -> values
+    -> (3, 4, 'N/A', 'Running', '30', '2026-11-30', 400, '6x200 sprints, faster than last week!'),
+    -> (1, 2, 'N/A', 'Weightlifting', 70, '2026-11-22', 300, 'GetFitwMell workout!'),
+    -> (2, 'N/A', 4, 'Strength', 6, '2026-11-20', 100, 'Ab workout')
+    -> ;
+ERROR 1366 (HY000): Incorrect integer value: 'N/A' for column 'exercises_id' at row 1
+mysql> insert into activity_log (client_id, routine_id, exercises_id, activity_type, duration_min, activity_date, calories_burned, notes)
+    -> values
+    -> (3, 4,, 'Running', '30', '2026-11-30', 400, '6x200 sprints, faster than last week!'),
+    -> (1, 2,, 'Weightlifting', 70, '2026-11-22', 300, 'GetFitwMell workout!'),
+    -> (2,, 4, 'Strength', 6, '2026-11-20', 100, 'Ab workout')
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ', 'Running', '30', '2026-11-30', 400, '6x200 sprints, faster than last week!'),
+' at line 3
+mysql> insert into activity_log (client_id, routine_id, exercises_id, activity_type, duration_min, activity_date, calories_burned, notes)
+    -> values
+    -> (3, 4, null, 'Running', '30', '2026-11-30', 400, '6x200 sprints, faster than last week!'),
+    -> (1, 2, null, 'Weightlifting', 70, '2026-11-22', 300, 'GetFitwMell workout!'),
+    -> (2, null, 4, 'Strength', 6, '2026-11-20', 100, 'Ab workout')
+    -> ;
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> select * from activity_log;
++-----------------+-----------+------------+--------------+---------------+--------------+---------------------+-----------------+---------------------------------------+
+| activity_log_id | client_id | routine_id | exercises_id | activity_type | duration_min | activity_date       | calories_burned | notes                                 |
++-----------------+-----------+------------+--------------+---------------+--------------+---------------------+-----------------+---------------------------------------+
+|               1 |         3 |          4 |         NULL | Running       |           30 | 2026-11-30 00:00:00 |             400 | 6x200 sprints, faster than last week! |
+|               2 |         1 |          2 |         NULL | Weightlifting |           70 | 2026-11-22 00:00:00 |             300 | GetFitwMell workout!                  |
+|               3 |         2 |       NULL |            4 | Strength      |            6 | 2026-11-20 00:00:00 |             100 | Ab workout                            |
++-----------------+-----------+------------+--------------+---------------+--------------+---------------------+-----------------+---------------------------------------+
+3 rows in set (0.00 sec)
+
+mysql> insert into Progress (client id, progress_date, weight_pounds, waist_cm, arms_cm, legs_cm, notes)
+    -> values
+    -> (1, '2026-11-30', 225, 110, 37, 80, '5 pounds down from 2 weeks ago!'),
+    -> (2, '2026-11-30', 102, 50, 12, 20, 'im ready im ready im ready!'),
+    -> (3, '2026-12-1', 160, 95, 29, 63, 'New 200 PR time, 36 seconds')
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'id, progress_date, weight_pounds, waist_cm, arms_cm, legs_cm, notes)
+values
+(1, ' at line 1
+mysql> insert into Progress (client_id, progress_date, weight_pounds, waist_cm, arms_cm, legs_cm, notes)
+    -> values
+    -> (1, '2026-11-30', 225, 110, 37, 80, '5 pounds down from 2 weeks ago!'),
+    -> (2, '2026-11-30', 102, 50, 12, 20, 'im ready im ready im ready!'),
+    -> (3, '2026-12-1', 160, 95, 29, 63, 'New 200 PR time, 36 seconds')
+    -> ;
+ERROR 1264 (22003): Out of range value for column 'weight_pounds' at row 1
+mysql> alter table Progress
+    -> modify weight_pounds int;
+Query OK, 0 rows affected (0.08 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> insert into Progress (client_id, progress_date, weight_pounds, waist_cm, arms_cm, legs_cm, notes)
+    -> values
+    -> (1, '2026-11-30', 225.25, 110, 37, 80, '5 pounds down from 2 weeks ago!'),
+    -> (2, '2026-11-30', 102.1, 50, 12, 20, 'im ready im ready im ready!'),
+    -> (3, '2026-12-1', 160, 95, 29, 63, 'New 200 PR time, 36 seconds')
+    -> ;
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> select * from Progress;
++-------------+-----------+---------------+---------------+----------+---------+---------+---------------------------------+
+| progress_id | client_id | progress_date | weight_pounds | waist_cm | arms_cm | legs_cm | notes                           |
++-------------+-----------+---------------+---------------+----------+---------+---------+---------------------------------+
+|           1 |         1 | 2026-11-30    |           225 |      110 |      37 |      80 | 5 pounds down from 2 weeks ago! |
+|           2 |         2 | 2026-11-30    |           102 |       50 |      12 |      20 | im ready im ready im ready!     |
+|           3 |         3 | 2026-12-01    |           160 |       95 |      29 |      63 | New 200 PR time, 36 seconds     |
++-------------+-----------+---------------+---------------+----------+---------+---------+---------------------------------+
+3 rows in set (0.00 sec)
+
+mysql> select * from routines
+    -> order by routine_name;
++------------+----------------+---------------------------+------------------+
+| routine_id | routine_name   | routine_type              | difficulty_level |
++------------+----------------+---------------------------+------------------+
+|          4 | 6x200 Sprints  | Running                   | Intermediate     |
+|          1 | Beast Mode     | Strength and Conditioning | Advanced         |
+|          2 | GetFitwMell    | Weightlifting             | Intermediate     |
+|          3 | Stretch it Out | Stretching                | Beginner         |
++------------+----------------+---------------------------+------------------+
+4 rows in set (0.00 sec)
+
+mysql> select * from clients
+    -> where client_id = 2;
++-----------+-----------------------+--------------+--------------------------+------+-----------+-----------+--------------+
+| client_id | name                  | phone        | email                    | age  | height_cm | weight_cm | goal         |
++-----------+-----------------------+--------------+--------------------------+------+-----------+-----------+--------------+
+|         2 | SpongeBob Squarepants | 612-456-7891 | spongebob@krustykrab.com |   25 |       140 |       100 | Build Muscle |
++-----------+-----------------------+--------------+--------------------------+------+-----------+-----------+--------------+
+1 row in set (0.00 sec)
+
+mysql> notee;
